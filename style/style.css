@@ -3,22 +3,506 @@
 @tailwind utilities;
 
 :root {
-  --bg-color: #1f2937;
-  --primary-color: #9ca3af;
-  --secondary-color: #6b7280;
-  --title-fz: 5rem;
-  --description-fz: 1.5rem;
+    --bg: #111827;
+    --bg-glow: #1f2937;
+    --title: #cbd5e1;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --line: #374151;
+    --line-strong: #4b5563;
+    --ac: #5eead4;
+
+    --font-title: "Roboto Slab", serif;
+    --font-body: "Open Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Camera: one curve and one duration shared with main.js */
+    --travel: 1.2s;
+    --travel-ease: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 html,
 body {
-  background-color: var(--bg-color);
+    height: 100%;
+    background-color: var(--bg);
 }
 
-.title {
-  font-family: 'Roboto Slab', serif;
+/* ---------- Stage ---------- */
+
+.sky {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+    container-type: size;
+    background: radial-gradient(
+        120% 90% at 30% 45%,
+        var(--bg-glow) 0%,
+        var(--bg) 70%
+    );
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+
+    /* Constellation box (left, top, width, height) and the focal point the
+       selected star travels to, all in % of the stage. */
+    --bl: 6;
+    --bt: 16;
+    --bw: 40;
+    --bh: 68;
+    --fx: 26;
+    --fy: 50;
+
+    /* Camera state, written by main.js */
+    --sx: 90;
+    --sy: 86;
+    --go: 0;
 }
 
-.text-secondary {
-  font-family: "Open Sans", sans-serif;
+.sky__stars,
+.constellation__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.constellation {
+    position: absolute;
+    left: calc(var(--bl) * 1cqw);
+    top: calc(var(--bt) * 1cqh);
+    width: calc(var(--bw) * 1cqw);
+    height: calc(var(--bh) * 1cqh);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    --zoom: 1.5;
+    --s: calc(1 + var(--go) * (var(--zoom) - 1));
+    transform-origin: 0 0;
+    transform: translate(
+            calc(
+                var(--go) *
+                    (
+                        var(--fx) - var(--bl) - var(--sx) * var(--bw) *
+                            var(--s) / 100
+                    ) * 1cqw
+            ),
+            calc(
+                var(--go) *
+                    (
+                        var(--fy) - var(--bt) - var(--sy) * var(--bh) *
+                            var(--s) / 100
+                    ) * 1cqh
+            )
+        )
+        scale(var(--s));
+    transition: transform var(--travel) var(--travel-ease);
+}
+
+/* ---------- Stars ---------- */
+
+.star {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: 48px;
+    height: 48px;
+    color: var(--muted);
+    transform: translate(-50%, -50%);
+    animation: born 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.5s + var(--i) * 0.18s);
+    transition: opacity 0.6s;
+}
+
+.star[data-star="about"] {
+    --x: 16;
+    --y: 22;
+    --i: 0;
+}
+.star[data-star="stack"] {
+    --x: 58;
+    --y: 14;
+    --i: 1;
+}
+.star[data-star="work"] {
+    --x: 64;
+    --y: 60;
+    --i: 2;
+}
+.star[data-star="contact"] {
+    --x: 14;
+    --y: 66;
+    --i: 3;
+}
+.star[data-star="home"] {
+    --x: 90;
+    --y: 86;
+    --i: 4;
+}
+
+.star__core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow: 0 0 14px 2px rgba(226, 232, 240, 0.55);
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.star__halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin: -14px;
+    border-radius: 50%;
+    border: 1px solid var(--ac);
+    opacity: 0;
+}
+
+.star__label {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    line-height: 1.35;
+    transition: color 0.3s;
+}
+
+.star--left .star__label {
+    left: auto;
+    right: 40px;
+    text-align: right;
+}
+
+.star__name {
+    color: var(--text);
+}
+
+.star:hover .star__core,
+.star:focus-visible .star__core,
+.star.is-active .star__core {
+    transform: scale(1.7);
+    background: var(--ac);
+    box-shadow: 0 0 22px 5px var(--ac);
+}
+
+.star:hover .star__label,
+.star.is-active .star__label {
+    color: var(--text);
+}
+
+.star.is-active .star__halo {
+    animation: ring 1.8s ease-out infinite;
+}
+
+.sky.is-far .star:not(.is-active) {
+    opacity: 0.4;
+}
+
+.sky.is-far .star:not(.is-active):hover,
+.sky.is-far .star:not(.is-active):focus-visible {
+    opacity: 1;
+}
+
+.star:focus-visible,
+.back:focus-visible,
+.card a:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* ---------- Top and bottom bars ---------- */
+
+.bar {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    animation: glow 1s both;
+}
+
+.bar--top {
+    top: 20px;
+}
+
+.bar--bottom {
+    bottom: 16px;
+    font-size: 12px;
+    animation-delay: 0.6s;
+}
+
+.bar__mark {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--title);
+}
+
+/* ---------- Content ---------- */
+
+.zone {
+    position: absolute;
+    left: 52cqw;
+    right: 6cqw;
+    top: 50%;
+    max-height: calc(100cqh - 128px);
+    overflow-y: auto;
+    transform: translateY(-50%);
+}
+
+/* The outgoing card fades while the camera starts moving */
+.zone__inner.is-leaving {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.34s ease-in, transform 0.34s ease-in;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    transform-origin: -35% 50%;
+    /* Grows from the star's side and lands together with the camera */
+    animation: arrive 0.82s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.card[hidden] {
+    display: none;
+}
+
+.card--panel {
+    padding: 28px;
+    background: rgba(17, 24, 39, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.card--home {
+    gap: 8px;
+    transform-origin: 0 50%;
+    /* Settles from larger, following the camera as it pulls back */
+    animation-name: settle;
+}
+
+.portrait {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.8);
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.name {
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: clamp(42px, 6.4cqw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--title);
+}
+
+.role {
+    font-size: 21px;
+}
+
+.hint {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.designation {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ac);
+}
+
+.heading {
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--title);
+}
+
+.lead {
+    font-size: 18px;
+    color: var(--text);
+}
+
+.card a {
+    color: var(--text);
+    transition: color 0.2s;
+}
+
+.card a:hover {
+    color: var(--ac);
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--text);
+}
+
+.pills li {
+    padding: 8px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.pills li:hover {
+    border-color: var(--ac);
+    color: var(--ac);
+}
+
+.projects {
+    display: flex;
+    flex-direction: column;
+    font-size: 17px;
+}
+
+.projects a {
+    display: block;
+    padding: 7px 0;
+}
+
+.projects__note {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.links {
+    font-family: var(--font-title);
+    font-size: 28px;
+    line-height: 1.6;
+}
+
+.email {
+    padding: 0 0 6px;
+    font-size: 18px;
+}
+
+.card a.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.card a.back:hover {
+    border-color: var(--ac);
+}
+
+/* ---------- Narrow screens: sky on top, content below ---------- */
+
+@container (max-width: 700px) {
+    .constellation {
+        --bl: 10;
+        --bt: 11;
+        --bw: 80;
+        --bh: 23;
+        --fx: 50;
+        --fy: 22;
+        --zoom: 1.3;
+    }
+
+    .zone {
+        left: 16px;
+        right: 16px;
+        top: 37cqh;
+        max-height: calc(63cqh - 52px);
+        transform: none;
+    }
+
+    .card {
+        transform-origin: 50% -45%;
+    }
+
+    .card--home {
+        transform-origin: 50% 0;
+    }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes born {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+}
+
+@keyframes ring {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: scale(0.84);
+    }
+}
+
+@keyframes settle {
+    from {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
