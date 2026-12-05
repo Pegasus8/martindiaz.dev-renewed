@@ -1,45 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   width="256"
-   height="256"
-   viewBox="0 0 100 100"
-   version="1.1"
-   id="svg1"
-   sodipodi:docname="favicon.svg"
-   inkscape:version="1.3 (0e150ed, 2023-07-21)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs1" />
-  <sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.921875"
-     inkscape:cx="126.91525"
-     inkscape:cy="126.91525"
-     inkscape:window-width="1920"
-     inkscape:window-height="1027"
-     inkscape:window-x="0"
-     inkscape:window-y="25"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg1" />
-  <rect
-     width="100"
-     height="100"
-     rx="20"
-     fill="#1f2937"
-     id="rect1" />
-  <path
-     style="font-size:75px;font-family:'Roboto Slab';-inkscape-font-specification:'Roboto Slab, Normal';fill:#e0e4e9;stroke-width:0.390625;fill-opacity:1"
-     d="m 15.374756,76.660156 v -5.639648 l 5.786133,-1.098633 V 30.114746 l -5.786133,-1.098633 v -5.676269 h 5.786133 13.220215 l 15.637207,38.562011 h 0.219726 L 65.39917,23.339844 h 19.226074 v 5.676269 l -5.822754,1.098633 v 39.807129 l 5.822754,1.098633 v 5.639648 H 63.787842 v -5.639648 l 6.115722,-1.098633 V 57.507324 l 0.07324,-23.327637 -0.183106,-0.03662 -16.516113,41.308594 h -6.70166 L 29.58374,34.362793 l -0.183105,0.03662 0.476074,22.485352 v 13.037109 l 6.335449,1.098633 v 5.639648 z"
-     id="text1"
-     aria-label="M" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#111827" />
+    <path
+        d="M14 19 40 14 44 39 12 43ZM44 39 53 52"
+        fill="none"
+        stroke="#94a3b8"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+    />
+    <g fill="#e5e7eb">
+        <circle cx="14" cy="19" r="4.5" />
+        <circle cx="40" cy="14" r="4.5" />
+        <circle cx="44" cy="39" r="4.5" />
+        <circle cx="12" cy="43" r="4.5" />
+    </g>
+    <circle cx="53" cy="52" r="6.5" fill="#5eead4" />
 </svg>
