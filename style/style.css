@@ -259,8 +259,6 @@ body {
     left: 52cqw;
     right: 6cqw;
     top: 50%;
-    max-height: calc(100cqh - 128px);
-    overflow-y: auto;
     transform: translateY(-50%);
 }
 
@@ -306,9 +304,10 @@ body {
     width: 88px;
     height: 88px;
     margin-bottom: 10px;
+    box-sizing: content-box;
+    border: 3px solid rgba(148, 163, 184, 0.8);
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.8);
 }
 
 .portrait img {
@@ -445,7 +444,6 @@ body {
         left: 16px;
         right: 16px;
         top: 37cqh;
-        max-height: calc(63cqh - 52px);
         transform: none;
     }
 
@@ -455,6 +453,28 @@ body {
 
     .card--home {
         transform-origin: 50% 0;
+    }
+}
+
+/* Short screens: the content scrolls inside its area instead of running
+   under the bottom bar. Scrolling clips, so cards only scale up here. */
+
+@container (max-height: 760px) {
+    .zone {
+        max-height: calc(100cqh - 128px);
+        padding: 6px;
+        margin: 0 -6px;
+        overflow-y: auto;
+    }
+
+    .card--home {
+        animation-name: arrive;
+    }
+}
+
+@container (max-height: 760px) and (max-width: 700px) {
+    .zone {
+        max-height: calc(63cqh - 52px);
     }
 }
 
