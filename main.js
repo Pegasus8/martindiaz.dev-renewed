@@ -119,6 +119,17 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+/* ---------- Contact ---------- */
+
+// The address is assembled here so it never appears whole in the HTML that
+// address harvesters read.
+const emailLink = document.getElementById("email");
+if (emailLink) {
+    const address = ["contact", "martindiaz.dev"].join("@");
+    emailLink.href = `mailto:${address}`;
+    emailLink.textContent = address;
+}
+
 /* ---------- Sky ---------- */
 
 const backdrop = Array.from({ length: 190 }, () => ({

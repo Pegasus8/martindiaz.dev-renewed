@@ -76,7 +76,9 @@
 
             <header class="bar bar--top">
                 <span class="bar__mark">MD</span>
-                <span>PEGASUS · <span id="status">5 stars</span></span>
+                <span class="bar__status"
+                    >PEGASUS · <span id="status">5 stars</span></span
+                >
             </header>
 
             <main class="zone" aria-live="polite">
@@ -103,9 +105,15 @@
                         <p class="designation">α And · Alpheratz</p>
                         <h2 class="heading">About</h2>
                         <p class="lead">
-                            Full Stack Developer based in Montevideo, Uruguay.
-                            [TWO OR THREE LINES ABOUT WHAT YOU BUILD AND HOW
-                            YOU LIKE TO WORK.]
+                            Full stack developer based in Montevideo, Uruguay.
+                            I build products end to end: backends in Go, Rust
+                            and .NET, web apps in React and Vue, and native
+                            apps for iOS.
+                        </p>
+                        <p class="lead lead--muted">
+                            On the side I make the things I want to exist: an
+                            automation engine for the Raspberry Pi, a podcast
+                            player and a live bus tracker for Montevideo.
                         </p>
                         <a class="back" href="#home" data-star="home"
                             >← Whole constellation</a
@@ -121,11 +129,14 @@
                         <h2 class="heading">Stack</h2>
                         <ul class="pills">
                             <li>Go</li>
-                            <li>C#</li>
                             <li>Rust</li>
+                            <li>C# / .NET</li>
+                            <li>TypeScript</li>
                             <li>Python</li>
-                            <li>JavaScript</li>
-                            <li>CSS</li>
+                            <li>Swift</li>
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>Vue</li>
                         </ul>
                         <a class="back" href="#home" data-star="home"
                             >← Whole constellation</a
@@ -138,43 +149,49 @@
                         <ul class="projects">
                             <li>
                                 <a
-                                    href="https://github.com/Pegasus8"
+                                    href="https://github.com/Pegasus8/piworker"
                                     rel="noreferrer"
                                     target="_blank"
                                 >
-                                    [Project name]
+                                    PiWorker
                                     <span aria-hidden="true">↗</span>
                                     <span class="projects__note"
-                                        >[One line on the problem it solves ·
-                                        stack]</span
+                                        >Visual, flow-based automation for the Raspberry Pi, with AI and MCP nodes.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >Go · Vue</span
                                     >
                                 </a>
                             </li>
                             <li>
                                 <a
-                                    href="https://github.com/Pegasus8"
+                                    href="https://podsphere.net"
                                     rel="noreferrer"
                                     target="_blank"
                                 >
-                                    [Project name]
+                                    PodSphere
                                     <span aria-hidden="true">↗</span>
                                     <span class="projects__note"
-                                        >[One line on the problem it solves ·
-                                        stack]</span
+                                        >A podcast player that keeps your queue and progress in sync on every device.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >.NET · Next.js · PostgreSQL · RabbitMQ</span
                                     >
                                 </a>
                             </li>
                             <li>
                                 <a
-                                    href="https://github.com/Pegasus8"
+                                    href="https://mi-bondi.martindiaz.dev"
                                     rel="noreferrer"
                                     target="_blank"
                                 >
-                                    [Project name]
+                                    mi bondi
                                     <span aria-hidden="true">↗</span>
                                     <span class="projects__note"
-                                        >[One line on the problem it solves ·
-                                        stack]</span
+                                        >Montevideo’s buses, live: when yours arrives and whether you’ll make it to the stop.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >Swift · Rust</span
                                     >
                                 </a>
                             </li>
@@ -210,7 +227,10 @@
                                 >
                             </li>
                         </ul>
-                        <p class="email">[YOUR EMAIL]</p>
+                        <p class="email">
+                            Want to work together, or just say hi?
+                            <a id="email" href="#contact">Email me</a>
+                        </p>
                         <a class="back" href="#home" data-star="home"
                             >← Whole constellation</a
                         >

@@ -356,6 +356,11 @@ body {
     color: var(--text);
 }
 
+.lead--muted {
+    font-size: 16px;
+    color: var(--muted);
+}
+
 .card a {
     color: var(--text);
     transition: color 0.2s;
@@ -401,6 +406,14 @@ body {
     color: var(--muted);
 }
 
+.projects__stack {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+}
+
 .links {
     font-family: var(--font-title);
     font-size: 28px;
@@ -409,7 +422,12 @@ body {
 
 .email {
     padding: 0 0 6px;
-    font-size: 18px;
+}
+
+.email a {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
 }
 
 .card a.back {
@@ -444,6 +462,10 @@ body {
         left: 16px;
         right: 16px;
         top: 37cqh;
+        max-height: calc(63cqh - 68px);
+        padding: 6px;
+        margin: 0 -6px;
+        overflow-y: auto;
         transform: none;
     }
 
@@ -451,15 +473,30 @@ body {
         transform-origin: 50% -45%;
     }
 
+    .card--panel {
+        padding: 22px;
+    }
+
+    /* The content area scrolls here, and scrolling clips, so the home card
+       grows in instead of settling from larger. */
     .card--home {
         transform-origin: 50% 0;
+        animation-name: arrive;
+    }
+
+    .bar__status {
+        transition: opacity 0.4s;
+    }
+
+    .is-far .bar__status {
+        opacity: 0;
     }
 }
 
 /* Short screens: the content scrolls inside its area instead of running
    under the bottom bar. Scrolling clips, so cards only scale up here. */
 
-@container (max-height: 760px) {
+@container (max-height: 760px) and (min-width: 701px) {
     .zone {
         max-height: calc(100cqh - 128px);
         padding: 6px;
@@ -469,12 +506,6 @@ body {
 
     .card--home {
         animation-name: arrive;
-    }
-}
-
-@container (max-height: 760px) and (max-width: 700px) {
-    .zone {
-        max-height: calc(63cqh - 52px);
     }
 }
 
