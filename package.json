@@ -15,6 +15,7 @@
     "vite": "^2.9.9"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "~5.0.0",
     "@fontsource/open-sans": "^5.0.12",
     "@fontsource/roboto-slab": "^5.0.12"
   }

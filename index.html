@@ -1,69 +1,246 @@
 <!DOCTYPE html>
-<html lang="en" class="w-full h-full">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Martín Díaz</title>
+        <title>Martín Díaz — Full Stack Developer</title>
 
         <meta name="author" content="Martín Díaz" />
         <meta
             name="description"
-            content="Martín Díaz, a Full Stack Developer."
+            content="Martín Díaz, a Full Stack Developer based in Montevideo, Uruguay."
         />
         <meta
             name="keywords"
             content="developer, frontend, backend, full stack, developer, dev, programmer, github, pegasus8, golang, c#, csharp, rust, python, javascript, css, uruguay"
         />
         <meta name="robots" content="all" />
+        <meta name="theme-color" content="#111827" />
 
         <link rel="stylesheet" href="/style/style.css" />
     </head>
-    <body class="w-full h-full">
-        <div class="flex flex-col items-center justify-center h-full w-full">
-            <div
-                class="flex flex-col items-center justify-center text-center p-4 my-auto"
-            >
-                <img
-                    src="assets/img/cv_photo_portrait.png"
-                    alt="Martín Díaz's photo"
-                    class="aspect-square w-60 md:w-72 rounded-full ring ring-slate-400/80 object-cover mb-5"
-                />
+    <body>
+        <div class="sky" id="sky">
+            <canvas class="sky__stars" id="stars" aria-hidden="true"></canvas>
 
-                <h1 class="title text-slate-400 text-6xl md:text-7xl">
-                    Martín Díaz
-                </h1>
+            <nav class="constellation" id="constellation" aria-label="Sections">
+                <canvas
+                    class="constellation__lines"
+                    id="lines"
+                    aria-hidden="true"
+                ></canvas>
 
-                <h2 class="text-secondary text-slate-500 text-2xl my-1">
-                    Full Stack Developer
-                </h2>
+                <a class="star" href="#about" data-star="about">
+                    <span class="star__halo"></span>
+                    <span class="star__core"></span>
+                    <span class="star__label">
+                        <span class="star__name">About</span><br />Alpheratz
+                    </span>
+                </a>
+                <a class="star" href="#stack" data-star="stack">
+                    <span class="star__halo"></span>
+                    <span class="star__core"></span>
+                    <span class="star__label">
+                        <span class="star__name">Stack</span><br />Scheat
+                    </span>
+                </a>
+                <a class="star" href="#work" data-star="work">
+                    <span class="star__halo"></span>
+                    <span class="star__core"></span>
+                    <span class="star__label">
+                        <span class="star__name">Work</span><br />Markab
+                    </span>
+                </a>
+                <a class="star" href="#contact" data-star="contact">
+                    <span class="star__halo"></span>
+                    <span class="star__core"></span>
+                    <span class="star__label">
+                        <span class="star__name">Contact</span><br />Algenib
+                    </span>
+                </a>
+                <a
+                    class="star star--left is-active"
+                    href="#home"
+                    data-star="home"
+                    aria-current="true"
+                >
+                    <span class="star__halo"></span>
+                    <span class="star__core"></span>
+                    <span class="star__label">
+                        <span class="star__name">Martín Díaz</span
+                        ><br />Enif
+                    </span>
+                </a>
+            </nav>
 
-                <div class="flex items-center my-4 gap-3">
-                    <a
-                        href="https://github.com/Pegasus8"
-                        rel="noreferrer"
-                        title="GitHub"
-                        target="_blank"
+            <header class="bar bar--top">
+                <span class="bar__mark">MD</span>
+                <span class="bar__status"
+                    >PEGASUS · <span id="status">5 stars</span></span
+                >
+            </header>
+
+            <main class="zone" aria-live="polite">
+                <div class="zone__inner" id="zone">
+                    <section class="card card--home" data-panel="home">
+                        <div class="portrait">
+                            <img
+                                src="assets/img/cv_photo_portrait.png"
+                                alt="Martín Díaz's photo"
+                                width="88"
+                                height="88"
+                            />
+                        </div>
+                        <h1 class="name">Martín Díaz</h1>
+                        <p class="role">Full Stack Developer</p>
+                        <p class="hint">Pick a star to travel there.</p>
+                    </section>
+
+                    <section
+                        class="card card--panel"
+                        data-panel="about"
+                        hidden
                     >
-                        <img src="assets/social/github.svg" alt="" />
-                    </a>
+                        <p class="designation">α And · Alpheratz</p>
+                        <h2 class="heading">About</h2>
+                        <p class="lead">
+                            Full stack developer based in Montevideo, Uruguay.
+                            I build products end to end: backends in Go, Rust
+                            and .NET, web apps in React and Vue, and native
+                            apps for iOS.
+                        </p>
+                        <p class="lead lead--muted">
+                            On the side I make the things I want to exist: an
+                            automation engine for the Raspberry Pi, a podcast
+                            player and a live bus tracker for Montevideo.
+                        </p>
+                        <a class="back" href="#home" data-star="home"
+                            >← Whole constellation</a
+                        >
+                    </section>
 
-                    <a
-                        href="https://www.linkedin.com/in/mart%C3%ADn-d%C3%ADaz-%C3%A1lvarez-b608a5215/"
-                        rel="noreferrer"
-                        title="LinkedIn"
-                        target="_blank"
+                    <section
+                        class="card card--panel"
+                        data-panel="stack"
+                        hidden
                     >
-                        <img src="assets/social/linkedin.svg" alt="" />
-                    </a>
-                </div>
-            </div>
+                        <p class="designation">β Peg · Scheat</p>
+                        <h2 class="heading">Stack</h2>
+                        <ul class="pills">
+                            <li>Go</li>
+                            <li>Rust</li>
+                            <li>C# / .NET</li>
+                            <li>TypeScript</li>
+                            <li>Python</li>
+                            <li>Swift</li>
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>Vue</li>
+                        </ul>
+                        <a class="back" href="#home" data-star="home"
+                            >← Whole constellation</a
+                        >
+                    </section>
 
-            <footer>
-                <div class="text-secondary text-slate-500 flex gap-1 p-4">
-                    <img src="assets/icons/map-pin.svg" alt="" />
-                    <p>Montevideo, Uruguay</p>
+                    <section class="card card--panel" data-panel="work" hidden>
+                        <p class="designation">α Peg · Markab</p>
+                        <h2 class="heading">Selected work</h2>
+                        <ul class="projects">
+                            <li>
+                                <a
+                                    href="https://github.com/Pegasus8/piworker"
+                                    rel="noreferrer"
+                                    target="_blank"
+                                >
+                                    PiWorker
+                                    <span aria-hidden="true">↗</span>
+                                    <span class="projects__note"
+                                        >Visual, flow-based automation for the Raspberry Pi, with AI and MCP nodes.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >Go · Vue</span
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://podsphere.net"
+                                    rel="noreferrer"
+                                    target="_blank"
+                                >
+                                    PodSphere
+                                    <span aria-hidden="true">↗</span>
+                                    <span class="projects__note"
+                                        >A podcast player that keeps your queue and progress in sync on every device.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >.NET · Next.js · PostgreSQL · RabbitMQ</span
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://mi-bondi.martindiaz.dev"
+                                    rel="noreferrer"
+                                    target="_blank"
+                                >
+                                    mi bondi
+                                    <span aria-hidden="true">↗</span>
+                                    <span class="projects__note"
+                                        >Montevideo’s buses, live: when yours arrives and whether you’ll make it to the stop.</span
+                                    >
+                                    <span class="projects__stack"
+                                        >Swift · Rust</span
+                                    >
+                                </a>
+                            </li>
+                        </ul>
+                        <a class="back" href="#home" data-star="home"
+                            >← Whole constellation</a
+                        >
+                    </section>
+
+                    <section
+                        class="card card--panel"
+                        data-panel="contact"
+                        hidden
+                    >
+                        <p class="designation">γ Peg · Algenib</p>
+                        <h2 class="heading">Contact</h2>
+                        <ul class="links">
+                            <li>
+                                <a
+                                    href="https://github.com/Pegasus8"
+                                    rel="noreferrer"
+                                    target="_blank"
+                                    >GitHub <span aria-hidden="true">↗</span></a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.linkedin.com/in/mart%C3%ADn-d%C3%ADaz-%C3%A1lvarez-b608a5215/"
+                                    rel="noreferrer"
+                                    target="_blank"
+                                    >LinkedIn
+                                    <span aria-hidden="true">↗</span></a
+                                >
+                            </li>
+                        </ul>
+                        <p class="email">
+                            Want to work together, or just say hi?
+                            <a id="email" href="#contact">Email me</a>
+                        </p>
+                        <a class="back" href="#home" data-star="home"
+                            >← Whole constellation</a
+                        >
+                    </section>
                 </div>
+            </main>
+
+            <footer class="bar bar--bottom">
+                <span>Montevideo · 34.90° S, 56.16° W</span>
+                <span>© 2026 Martín Díaz</span>
             </footer>
         </div>
 
